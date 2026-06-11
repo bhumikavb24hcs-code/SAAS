@@ -15,6 +15,9 @@
 
     <!-- Chart JS -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
@@ -28,11 +31,11 @@
 
 
         <ul class="menu">
-            <li class="active" onclick="showSection('dashboardContent', this)">Dashboard</li>
-            <li onclick="showSection('analytics', this)">Analytics</li>
-            <li onclick="showSection('customers', this)">Customers</li>
-            <li onclick="showSection('reports', this)">Reports</li>
-            <li onclick="showSection('settings', this)">Settings</li>
+            <li class="active" onclick="showSection('dashboardContent', this)"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+            <li onclick="showSection('analytics', this)"><i data-lucide="bar-chart-2"></i> Analytics</li>
+            <li onclick="showSection('customers', this)"><i data-lucide="users"></i> Customers</li>
+            <li onclick="showSection('reports', this)"><i data-lucide="file-text"></i> Reports</li>
+            <li onclick="showSection('settings', this)"><i data-lucide="settings"></i> Settings</li>
         </ul>
     </div>
 
@@ -44,15 +47,21 @@
         <!-- Topbar -->
         <div class="topbar">
             <div class="topbar-left">
-                <button class="hamburger" id="hamburgerBtn">☰</button>
+                <button class="hamburger" id="hamburgerBtn"><i data-lucide="menu"></i></button>
                 <h1>Dashboard</h1>
             </div>
 
 
             <div class="user-section">
-                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
-                <span id="welcomeUser"></span>
-                <button id="logoutBtn" class="logout-btn">Logout</button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i data-lucide="moon" id="themeIcon"></i></button>
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="avatar">
+                    <div class="user-info">
+                        <span id="welcomeUser" class="user-name"></span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn"><i data-lucide="log-out"></i> Logout</button>
             </div>
         </div>
 
@@ -64,7 +73,7 @@
             <input type="text" id="username" placeholder="Enter Username">
             <div class="password-container">
                 <input type="password" id="password" placeholder="Enter Password">
-                <span class="toggle-password" id="togglePassword">👁️</span>
+                <span class="toggle-password" id="togglePassword"><i data-lucide="eye" id="passwordEye"></i></span>
             </div>
             <button onclick="login()">Login</button>
         </div>
@@ -77,30 +86,37 @@
             <!-- Cards -->
             <div class="cards">
 
-
                 <div class="card">
-                    <h3>Total Users</h3>
+                    <div class="card-header">
+                        <h3>Total Users</h3>
+                        <i data-lucide="users" class="card-icon"></i>
+                    </div>
                     <p>12,450</p>
                 </div>
 
-
                 <div class="card">
-                    <h3>Revenue</h3>
+                    <div class="card-header">
+                        <h3>Revenue</h3>
+                        <i data-lucide="dollar-sign" class="card-icon"></i>
+                    </div>
                     <p>$48,900</p>
                 </div>
 
-
                 <div class="card">
-                    <h3>Orders</h3>
+                    <div class="card-header">
+                        <h3>Orders</h3>
+                        <i data-lucide="shopping-cart" class="card-icon"></i>
+                    </div>
                     <p>1,280</p>
                 </div>
 
-
                 <div class="card">
-                    <h3>Growth</h3>
+                    <div class="card-header">
+                        <h3>Growth</h3>
+                        <i data-lucide="trending-up" class="card-icon"></i>
+                    </div>
                     <p>78%</p>
                 </div>
-
 
             </div>
 
@@ -111,13 +127,17 @@
 
                 <div class="chart-box">
                     <h3>Monthly Revenue</h3>
-                    <canvas id="barChart"></canvas>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
                 </div>
 
 
                 <div class="chart-box">
                     <h3>User Activity</h3>
-                    <canvas id="lineChart"></canvas>
+                    <div class="chart-container">
+                        <canvas id="lineChart"></canvas>
+                    </div>
                 </div>
 
 

@@ -7,11 +7,25 @@ function initTheme() {
     let theme = localStorage.getItem("dashboardTheme") || "light";
     document.documentElement.setAttribute("data-theme", theme);
     
+    // Update theme icon initially
+    const themeIcon = document.getElementById("themeIcon");
+    if(themeIcon && theme === "dark") {
+        themeIcon.setAttribute("data-lucide", "sun");
+    }
+
     document.getElementById("themeToggle").addEventListener("click", () => {
         let currentTheme = document.documentElement.getAttribute("data-theme");
         let newTheme = currentTheme === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", newTheme);
         localStorage.setItem("dashboardTheme", newTheme);
+        
+        // Toggle icon
+        if(themeIcon) {
+            themeIcon.setAttribute("data-lucide", newTheme === "dark" ? "sun" : "moon");
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
     });
 }
 
@@ -50,10 +64,13 @@ function initPasswordToggle() {
         toggleBtn.addEventListener("click", () => {
             if (passwordInput.type === "password") {
                 passwordInput.type = "text";
-                toggleBtn.innerText = "🙈";
+                toggleBtn.innerHTML = '<i data-lucide="eye-off" id="passwordEye"></i>';
             } else {
                 passwordInput.type = "password";
-                toggleBtn.innerText = "👁️";
+                toggleBtn.innerHTML = '<i data-lucide="eye" id="passwordEye"></i>';
+            }
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
             }
         });
     }
@@ -156,6 +173,11 @@ function loadCharts(){
 
     const barCtx = document.getElementById('barChart');
     if(barCtx) {
+        const ctx = barCtx.getContext('2d');
+        const gradientBar = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientBar.addColorStop(0, 'rgba(99, 102, 241, 1)');
+        gradientBar.addColorStop(1, 'rgba(99, 102, 241, 0.4)');
+
         myBarChart = new Chart(barCtx, {
             type: 'bar',
             data: {
@@ -163,15 +185,37 @@ function loadCharts(){
                 datasets: [{
                     label: 'Revenue',
                     data: [1200, 1900, 3000, 2500, 4200, 5000],
-                    backgroundColor: 'rgba(99, 102, 241, 0.85)',
+                    backgroundColor: gradientBar,
                     borderRadius: 8
                 }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { borderDash: [5, 5] }, beginAtZero: true }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false
+                    }
+                }
             }
         });
     }
 
     const lineCtx = document.getElementById('lineChart');
     if(lineCtx) {
+        const ctx = lineCtx.getContext('2d');
+        const gradientLine = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientLine.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
+        gradientLine.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
         myLineChart = new Chart(lineCtx, {
             type: 'line',
             data: {
@@ -180,7 +224,7 @@ function loadCharts(){
                     label: 'Active Users',
                     data: [120, 190, 300, 500, 200, 350],
                     borderColor: '#10b981',
-                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                    backgroundColor: gradientLine,
                     fill: true,
                     tension: 0.4,
                     borderWidth: 3,
@@ -189,6 +233,23 @@ function loadCharts(){
                     pointBorderWidth: 2,
                     pointRadius: 4
                 }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { borderDash: [5, 5] }, beginAtZero: true }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false
+                    }
+                }
             }
         });
         
@@ -216,4 +277,7 @@ window.onload = function(){
     initPasswordToggle();
     initCustomerSearch();
     showDashboard();
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
 }

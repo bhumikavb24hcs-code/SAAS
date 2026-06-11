@@ -24,25 +24,25 @@
 }
 
 [data-theme="dark"] {
-    --bg-main: #0f172a;
-    --bg-sidebar: #020617;
-    --bg-card: #1e293b;
+    --bg-main: #09090b;
+    --bg-sidebar: #040405;
+    --bg-card: #18181b;
     --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --border-color: #334155;
-    --border-input: #475569;
+    --text-muted: #a1a1aa;
+    --border-color: #27272a;
+    --border-input: #3f3f46;
     --accent: #818cf8;
     --accent-hover: #6366f1;
-    --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
-    --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
-    --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.4);
-    --login-bg: rgba(15, 23, 42, 0.95);
-    --topbar-bg: rgba(15, 23, 42, 0.85);
-    --menu-hover: rgba(255, 255, 255, 0.1);
-    --menu-text: #cbd5e1;
-    --status-active-bg: rgba(22, 101, 52, 0.3);
+    --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.5);
+    --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.5);
+    --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.6);
+    --login-bg: rgba(9, 9, 11, 0.85);
+    --topbar-bg: rgba(9, 9, 11, 0.75);
+    --menu-hover: rgba(255, 255, 255, 0.08);
+    --menu-text: #a1a1aa;
+    --status-active-bg: rgba(22, 101, 52, 0.4);
     --status-active-text: #4ade80;
-    --status-pending-bg: rgba(133, 77, 14, 0.3);
+    --status-pending-bg: rgba(133, 77, 14, 0.4);
     --status-pending-text: #fde047;
 }
 
@@ -111,6 +111,12 @@ body {
     color: var(--menu-text);
     display: flex;
     align-items: center;
+}
+
+.menu li i {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
 }
 
 .menu li:hover {
@@ -203,6 +209,37 @@ body {
     font-size: 15px;
 }
 
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.user-role {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
 .logout-btn {
     padding: 10px 24px;
     border: none;
@@ -232,6 +269,7 @@ body {
     padding: 48px 40px;
     border-radius: 24px;
     box-shadow: 0 0 0 9999px var(--login-bg), var(--shadow-lg);
+    backdrop-filter: blur(12px);
     text-align: center;
     position: fixed;
     top: 50%;
@@ -347,23 +385,36 @@ body {
     padding: 28px;
     border-radius: 20px;
     box-shadow: var(--shadow-sm);
-    transition: all 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     border: 1px solid var(--border-color);
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px) scale(1.02);
     box-shadow: var(--shadow-lg);
-    border-color: var(--border-input);
+    border-color: var(--accent);
 }
 
-.card h3, .card h2 {
-    margin-bottom: 12px;
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-header h3, .card h2 {
+    margin-bottom: 0;
     color: var(--text-muted);
     font-size: 14px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+}
+
+.card-icon {
+    color: var(--accent);
+    width: 22px;
+    height: 22px;
 }
 
 .card p {
@@ -389,11 +440,12 @@ body {
     border-radius: 20px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .chart-box:hover {
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
 }
 
 .chart-box h3 {
@@ -402,6 +454,12 @@ body {
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.5px;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
 }
 
 /* Data Table */

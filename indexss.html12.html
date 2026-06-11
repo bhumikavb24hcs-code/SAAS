@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SaaS Dashboard</title>
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2 class="logo">SaaS Panel</h2>
+
+
+        <ul class="menu">
+            <li class="active">Dashboard</li>
+            <li>Analytics</li>
+            <li>Customers</li>
+            <li>Reports</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1>Dashboard</h1>
+
+
+            <div class="user-section">
+                <span id="welcomeUser"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+
+        <!-- Login Form -->
+        <div class="login-box" id="loginBox">
+            <h2>User Login</h2>
+            
+
+
+            <input type="text" id="username" placeholder="Enter Username">
+            <button onclick="login()">Login</button>
+        </div>
+
+
+        <!-- Dashboard -->
+        <div id="dashboardContent" style="display: none;">
+
+
+            <!-- Cards -->
+            <div class="cards">
+
+
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p>12,450</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Revenue</h3>
+                    <p>$48,900</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Orders</h3>
+                    <p>1,280</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Growth</h3>
+                    <p>78%</p>
+                </div>
+
+
+            </div>
+
+
+            <!-- Charts -->
+            <div class="charts">
+
+
+                <div class="chart-box">
+                    <h3>Monthly Revenue</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+
+
+                <div class="chart-box">
+                    <h3>User Activity</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+    <!-- Analytics -->
+    <div id="analytics" class="content-section" style="display:none;">
+        <h1>Analytics</h1>
+        <div class="card">
+            <h2>Website Analytics</h2>
+            <p>Total Visitors: 15,240</p>
+            <p>Page Views: 45,670</p>
+            <p>Bounce Rate: 32%</p>
+        </div>
+    </div>
+
+    <!-- Customers -->
+    <div id="customers" class="content-section" style="display:none;">
+        <h1>Customers</h1>
+        <div class="card">
+            <h2>Customer List</h2>
+            <ul>
+                <li>Rahul Sharma</li>
+                <li>Priya Patel</li>
+                <li>Amit Singh</li>
+                <li>Neha Verma</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Reports -->
+    <div id="reports" class="content-section" style="display:none;">
+        <h1>Reports</h1>
+        <div class="card">
+            <h2>Monthly Reports</h2>
+            <p>Sales Report - May 2026</p>
+            <p>Customer Growth Report</p>
+            <p>Revenue Analysis Report</p>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="content-section" style="display:none;">
+        <h1>Settings</h1>
+        <div class="card">
+            <h2>Account Settings</h2>
+            <p>Profile Settings</p>
+            <p>Security Settings</p>
+            <p>Notification Preferences</p>
+        </div>
+    </div>
+
+</div>
+
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SaaS Dashboard</title>
+
+
+    <!-- Fonts & CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2 class="logo">SaaS Panel</h2>
+
+
+        <ul class="menu">
+            <li class="active" onclick="showSection('dashboardContent', this)">Dashboard</li>
+            <li onclick="showSection('analytics', this)">Analytics</li>
+            <li onclick="showSection('customers', this)">Customers</li>
+            <li onclick="showSection('reports', this)">Reports</li>
+            <li onclick="showSection('settings', this)">Settings</li>
+        </ul>
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburgerBtn">☰</button>
+                <h1>Dashboard</h1>
+            </div>
+
+
+            <div class="user-section">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+                <span id="welcomeUser"></span>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </div>
+
+
+        <!-- Login Form -->
+        <div class="login-box" id="loginBox">
+            <h2>User Login</h2>
+            <div id="loginError" class="login-error">Invalid username or password</div>
+            <input type="text" id="username" placeholder="Enter Username">
+            <div class="password-container">
+                <input type="password" id="password" placeholder="Enter Password">
+                <span class="toggle-password" id="togglePassword">👁️</span>
+            </div>
+            <button onclick="login()">Login</button>
+        </div>
+
+
+        <!-- Dashboard -->
+        <div id="dashboardContent" class="content-section" style="display: none;">
+
+
+            <!-- Cards -->
+            <div class="cards">
+
+
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p>12,450</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Revenue</h3>
+                    <p>$48,900</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Orders</h3>
+                    <p>1,280</p>
+                </div>
+
+
+                <div class="card">
+                    <h3>Growth</h3>
+                    <p>78%</p>
+                </div>
+
+
+            </div>
+
+
+            <!-- Charts -->
+            <div class="charts">
+
+
+                <div class="chart-box">
+                    <h3>Monthly Revenue</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+
+
+                <div class="chart-box">
+                    <h3>User Activity</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    <!-- Analytics -->
+    <div id="analytics" class="content-section" style="display:none;">
+        <h1>Analytics</h1>
+        <div class="card">
+            <h2>Website Analytics</h2>
+            <p>Total Visitors: 15,240</p>
+            <p>Page Views: 45,670</p>
+            <p>Bounce Rate: 32%</p>
+        </div>
+    </div>
+
+    <!-- Customers -->
+    <div id="customers" class="content-section" style="display:none;">
+        <h1>Customers</h1>
+        <div class="data-table-container">
+            <div class="table-header">
+                <h2>Customer Directory</h2>
+                <input type="text" id="customerSearch" placeholder="Search customers...">
+            </div>
+            <table id="customerTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Date Joined</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>rahul.s@example.com</td>
+                        <td>May 12, 2026</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>Priya Patel</td>
+                        <td>priya.p@example.com</td>
+                        <td>May 15, 2026</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>Amit Singh</td>
+                        <td>amit.s@example.com</td>
+                        <td>May 18, 2026</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>Neha Verma</td>
+                        <td>neha.v@example.com</td>
+                        <td>May 20, 2026</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Reports -->
+    <div id="reports" class="content-section" style="display:none;">
+        <h1>Reports</h1>
+        <div class="card">
+            <h2>Monthly Reports</h2>
+            <p>Sales Report - May 2026</p>
+            <p>Customer Growth Report</p>
+            <p>Revenue Analysis Report</p>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="content-section" style="display:none;">
+        <h1>Settings</h1>
+        <div class="card">
+            <h2>Account Preferences</h2>
+            <div class="settings-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="settingName" value="Admin User">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="settingEmail" value="admin@example.com">
+                </div>
+                <div class="switch-container">
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                    Enable Email Notifications
+                </div>
+                <button class="save-btn" onclick="saveSettings()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+
+</body>
+</html>
